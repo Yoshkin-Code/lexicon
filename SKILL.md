@@ -4,7 +4,8 @@ description: >
   Personal vocabulary coach. Add words with "/lexicon <word>" — it saves the word and, when the
   word is not in your usual language, shows its translation (shown once, never stored). Run
   "/lexicon" without arguments to write a short text that weaves your saved words in naturally.
-  Use "/lexicon list" to view and "/lexicon remove <word>" to drop words you have learned.
+  Use "/lexicon list" to view, "/lexicon remove <word>" to drop words you have learned, and
+  "/lexicon prune" to offer to drop words older than a month.
 ---
 
 # Lexicon
@@ -19,7 +20,9 @@ Words live in one JSON file: `~/.config/opencode/lexicon/words.json`. Create it 
 { "word": "example", "added": "2026-12-06" }
 ```
 
-The file is the single source of truth for what the user is learning. Read it fresh before acting, and write it back after every change.
+The `added` date records when each word was saved. It's used to spot words the user has long since learned, so they can be offered for removal and the list stays short enough to scan quickly.
+
+The file is the single source of truth for what the user is learning. Read it fresh before acting, and write it back after every change. When the list is long, keep only the words you actually use in your reply — never paste the whole list into an answer.
 
 ## Commands
 
@@ -44,10 +47,18 @@ Print the words as a plain list, newest first, with a count.
 
 Remove the word and confirm. Accept several words at once, space-separated.
 
+### `/lexicon prune` — offer to drop old words
+
+1. Read the list.
+2. Find words whose `added` date is more than 30 days ago.
+3. If there are none, say the list is fresh.
+4. Otherwise list those words with their dates and ask which to remove, or offer to remove all of them. Remove only the words the user confirms, then save.
+
 ## Rules
 
 - Only words the user adds go into the file. Never add words on your own.
 - The translation is shown once at add time; it is never written to the file or used in generated text.
 - A word is used only in a text written in the same language, exactly as saved — never translated or transliterated.
 - Use a word only when it fits the context; leave the rest out. Don't work the words into every answer — keep it occasional, and rotate among different words rather than repeating the same few.
+- Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.

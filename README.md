@@ -8,6 +8,7 @@ A personal vocabulary coach for your agent. You feed it words you meet, and it f
 - **`/lexicon`** writes a short text that uses two or three of your saved words so naturally you barely notice them.
 - **`/lexicon list`** shows everything you're learning.
 - **`/lexicon remove <word>`** drops words you've learned.
+- **`/lexicon prune`** offers to drop words older than a month so the list stays short.
 
 ## Install
 
