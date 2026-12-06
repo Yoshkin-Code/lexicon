@@ -13,6 +13,7 @@ writes the same list, so a word added on the home screen shows up here, and the 
 - **`/lexicon list`** shows everything you're learning.
 - **`/lexicon remove <word>`** drops words you've learned.
 - **`/lexicon prune`** offers to drop words older than a month so the list stays short.
+- **`/lexicon rate <percent>`** sets how often saved words turn up in ordinary replies — 2 percent by default.
 
 ## Install
 
@@ -39,6 +40,24 @@ Cursor:
 
 ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
 
+The first time the skill is used, the agent asks once how often saved words should appear in its replies,
+offering 2 percent as the default. The answer is saved, so the question is asked only once.
+
+## How often words appear
+
+By default a saved word turns up in about two replies out of a hundred — roughly one in fifty. That keeps
+the vocabulary present without getting in the way. The rest of the time the agent writes as usual.
+
+Change it at any time:
+
+```
+> /lexicon rate 5
+Rate is now 5 percent — about one reply in twenty uses a saved word.
+```
+
+The number is the share of texts, not of words: a reply that uses one uses a single word. The
+`/lexicon` command itself always writes with your words, whatever the rate.
+
 ## Apply to every answer
 
 By default the skill only acts when you type a `/lexicon` command. To weave your saved words into everything the agent writes, add a line like this to your global instructions:
@@ -61,6 +80,14 @@ your vocabulary follows you everywhere. Each entry is:
 
 `used` counts how many times the agent has woven the word into a reply. The home-screen widget may keep
 short explanations beside the list in `notes.json`; that file is the widget's cache, not part of the list.
+
+The rate lives in `config.json` in the same folder:
+
+```json
+{ "rate": 2 }
+```
+
+It is kept apart from the words so the widget, which reads `words.json`, is unaffected.
 
 ## The widget
 
