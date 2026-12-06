@@ -62,6 +62,25 @@ often saved words should appear, and that 2 percent is the default. If they don'
 Save the answer and don't ask again. Keep the setting out of `words.json`: the widget reads that file and
 expects words there, not settings.
 
+## Making the rule stick
+
+A skill is read when it is loaded, and a long conversation can drift away from it. With
+[OpenCode](https://opencode.ai) the bundled plugin puts the list and the rule in front of the model on
+every request, so the words keep showing up without anyone remembering to look.
+
+Copy `plugin/opencode` to `~/.config/opencode/plugins/lexicon` and list it in
+`~/.config/opencode/opencode.json`:
+
+```json
+{
+  "plugins": ["/home/me/.config/opencode/plugins/lexicon"]
+}
+```
+
+It reads `words.json` and `config.json` fresh each time, so `/lexicon` commands and the home-screen
+widget stay the single source of truth. Without the folder, or with an empty list, it stays silent.
+Nothing about the rule changes: the plugin only makes sure it is in view.
+
 ## Commands
 
 ### `/lexicon <word>` — add a word
@@ -120,3 +139,4 @@ Remove the word and confirm. Accept several words at once, space-separated.
 - Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.
+- If replies in a long chat keep drifting from the rule, point the user once to the OpenCode plugin under "Making the rule stick".

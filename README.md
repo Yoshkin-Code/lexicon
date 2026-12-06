@@ -40,6 +40,27 @@ Cursor:
 
 ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
 
+### OpenCode: make it stick
+
+A skill is read when it loads, and a long chat can drift away from it. The bundled plugin
+(`plugin/opencode`) puts the list and the rule in front of the model on every request, so saved words
+keep coming back without anyone remembering to look.
+
+Copy the folder and list it in `~/.config/opencode/opencode.json`:
+
+```
+cp -r plugin/opencode ~/.config/opencode/plugins/lexicon
+```
+
+```json
+{
+  "plugins": ["/home/me/.config/opencode/plugins/lexicon"]
+}
+```
+
+It reads the words file fresh each time, so `/lexicon` and the home-screen widget stay the single source
+of truth. It adds no words and changes no rule — it only keeps the rule in view.
+
 The first time the skill is used, the agent asks once how often saved words should appear in its replies,
 offering 2 percent as the default. The answer is saved, so the question is asked only once.
 
@@ -67,6 +88,9 @@ When you write any text, weave in the user's saved words from ~/.lexicon/words.j
 ```
 
 Put it in `~/.config/opencode/AGENTS.md` for OpenCode, or `~/.claude/CLAUDE.md` for Claude Code. On Windows, write `%USERPROFILE%\.lexicon\words.json` instead.
+
+On OpenCode the plugin above is the sturdier way to the same end: it needs no file of yours, and it
+carries the current list, not just a pointer to it.
 
 ## Storage
 
