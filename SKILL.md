@@ -57,6 +57,10 @@ One small file beside the words, `config.json` in the same folder, holds the onl
 the `/lexicon` command — that should carry one saved word. At 2, roughly one reply in fifty uses a word
 and the rest use none. The default is 2; it can be anything from 1 to 100.
 
+The rate is a wish, not a duty, and 100 does not change that: a word still goes only into a reply where it
+fits the meaning. A reply that has no room for one is written without it, and the word waits for the reply
+it belongs to — padding every answer to meet the number would teach nothing and read as a tic.
+
 The first time the skill is used and `config.json` is missing, ask the user once, in their language, how
 often saved words should appear, and that 2 percent is the default. If they don't name a number, use 2.
 Save the answer and don't ask again. Keep the setting out of `words.json`: the widget reads that file and
@@ -115,7 +119,7 @@ Remove the word and confirm. Accept several words at once, space-separated.
 - Never write tokens, personal notes or translations into the file; it holds words, dates and counts only.
 - The translation is shown once at add time; it is never written to the file or used in generated text.
 - A word is used only in a text written in the same language, exactly as saved — never translated or transliterated.
-- Follow `rate` in ordinary replies: at 2, most replies carry no saved word at all. The `/lexicon` text is the exception — it always uses words.
+- Follow `rate` in ordinary replies: at 2, most replies carry no saved word at all. The `/lexicon` text is the exception — it always uses words. Even at 100 the rate stays a wish: a reply with no fitting word goes out without one.
 - The rate counts texts, not words: in a reply that earns one, use one word, not several.
 - Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
