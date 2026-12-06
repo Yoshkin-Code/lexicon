@@ -34,6 +34,16 @@ Cursor:
 
 ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
 
+## Apply to every answer
+
+By default the skill only acts when you type a `/lexicon` command. To weave your saved words into everything the agent writes, add a line like this to your global instructions:
+
+```
+When you write any text, weave in the user's saved words from ~/.config/opencode/lexicon/words.json, following the lexicon skill's rules.
+```
+
+Put it in `~/.config/opencode/AGENTS.md` for OpenCode, or `~/.claude/CLAUDE.md` for Claude Code.
+
 ## Storage
 
 Words are kept in one JSON file: `~/.config/opencode/lexicon/words.json`. It's created on first use and shared across all your sessions, so your vocabulary follows you everywhere.
