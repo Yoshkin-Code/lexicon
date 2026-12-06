@@ -40,6 +40,27 @@ Cursor:
 
 ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
 
+### OpenCode: make it stick
+
+A skill is read when it loads, and a long chat can drift away from it. The bundled plugin
+(`plugin/opencode`) puts the list and the rule in front of the model on every request, so saved words
+keep coming back without anyone remembering to look.
+
+Copy the folder and list it in `~/.config/opencode/opencode.json`:
+
+```
+cp -r plugin/opencode ~/.config/opencode/plugins/lexicon
+```
+
+```json
+{
+  "plugins": ["/home/me/.config/opencode/plugins/lexicon"]
+}
+```
+
+It reads the words file fresh each time, so `/lexicon` and the home-screen widget stay the single source
+of truth. It adds no words and changes no rule — it only keeps the rule in view.
+
 The first time the skill is used, the agent asks once how often saved words should appear in its replies,
 offering 2 percent as the default. The answer is saved, so the question is asked only once.
 
@@ -68,6 +89,9 @@ When you write any text, weave in the user's saved words from ~/.lexicon/words.j
 
 Put it in `~/.config/opencode/AGENTS.md` for OpenCode, or `~/.claude/CLAUDE.md` for Claude Code. On Windows, write `%USERPROFILE%\.lexicon\words.json` instead.
 
+On OpenCode the plugin above is the sturdier way to the same end: it needs no file of yours, and it
+carries the current list, not just a pointer to it.
+
 ## Storage
 
 Words are kept in one JSON file in your home folder: `~/.lexicon/words.json` (on Windows,
@@ -80,6 +104,10 @@ your vocabulary follows you everywhere. Each entry is:
 
 `used` counts how many times the agent has woven the word into a reply. The home-screen widget may keep
 short explanations beside the list in `notes.json`; that file is the widget's cache, not part of the list.
+
+A word is stored in one shape, whatever shape you typed: lower case, single spaces, no punctuation around
+it. `Serendipity.` is saved as `serendipity` and `Word!` next to a saved `word` is reported as already
+there. Punctuation that belongs inside a word, like a hyphen or an apostrophe, stays.
 
 The rate lives in `config.json` in the same folder:
 
@@ -107,7 +135,7 @@ The library gave me the book I hadn't known I wanted — a small serendipity
 between the stacks, waiting for the right reader. ...
 ```
 
-A word stays exactly as you saved it, and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Chinese word and it appears in Chinese texts. It is never translated or transliterated into a text in another language.
+A word stays exactly as saved — lower case, no stray punctuation — and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Chinese word and it appears in Chinese texts. It is never translated or transliterated into a text in another language.
 
 ## License
 

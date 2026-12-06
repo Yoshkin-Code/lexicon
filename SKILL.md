@@ -41,6 +41,18 @@ The file is the single source of truth for what the user is learning. Read it fr
 write it back after every change. When the list is long, keep only the words you actually use in your
 reply — never paste the whole list into an answer.
 
+## Word form
+
+A word is stored in one shape, whatever shape it arrives in:
+
+- **lower case** — `Serendipity` and `SERENDIPITY` both become `serendipity`
+- **one space between words** — trim the ends, collapse runs of spaces
+- **no punctuation around it** — drop dots, commas, quotes, brackets, asterisks and the like at the
+  start and end; keep what belongs inside the word, such as a hyphen or an apostrophe
+
+Normalize before the duplicate check, so `Word.` does not land next to `word`. The normalized form is
+what the file holds, what counts as "already saved", and what the texts use — exactly as saved.
+
 The home-screen widget may keep short explanations beside the list in `notes.json`, the same folder. That
 file is a cache for the widget, not part of the list: don't read it when writing with the words, and don't
 write to it.
@@ -62,17 +74,38 @@ often saved words should appear, and that 2 percent is the default. If they don'
 Save the answer and don't ask again. Keep the setting out of `words.json`: the widget reads that file and
 expects words there, not settings.
 
+## Making the rule stick
+
+A skill is read when it is loaded, and a long conversation can drift away from it. With
+[OpenCode](https://opencode.ai) the bundled plugin puts the list and the rule in front of the model on
+every request, so the words keep showing up without anyone remembering to look.
+
+Copy `plugin/opencode` to `~/.config/opencode/plugins/lexicon` and list it in
+`~/.config/opencode/opencode.json`:
+
+```json
+{
+  "plugins": ["/home/me/.config/opencode/plugins/lexicon"]
+}
+```
+
+It reads `words.json` and `config.json` fresh each time, so `/lexicon` commands and the home-screen
+widget stay the single source of truth. Without the folder, or with an empty list, it stays silent.
+Nothing about the rule changes: the plugin only makes sure it is in view.
+
 ## Commands
 
 ### `/lexicon <word>` — add a word
 
-1. Trim the word but keep the exact form the user gave.
+1. Normalize the word as described in Word form — lower case, single spaces, no punctuation around it —
+   and keep the result exactly. Drop the markup people type around a word, such as `*` for emphasis or
+   quotes.
 2. If it is already in the file, say so and stop.
 3. Append it with today's date and a `used` count of 0, and save.
 4. Language check: if the word is not in the language the user normally writes to you, reply with its
    translation into the user's language (add a transliteration too when the script differs). Show the
    translation exactly once and stop — do not store it and never reuse it later. The word itself stays
-   in the file exactly as typed, and is used only in texts written in its own language.
+   in the file in its normalized form, and is used only in texts written in its own language.
 
 ### `/lexicon` — write with my words
 
@@ -92,7 +125,8 @@ Print the words as a plain list, newest first, with a count.
 
 ### `/lexicon remove <word>`
 
-Remove the word and confirm. Accept several words at once, space-separated.
+Normalize each word the same way before matching it, so `Word.` finds `word`. Remove and confirm. Accept
+several words at once, space-separated.
 
 ### `/lexicon prune` — offer to drop old words
 
@@ -120,3 +154,4 @@ Remove the word and confirm. Accept several words at once, space-separated.
 - Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.
+- If replies in a long chat keep drifting from the rule, point the user once to the OpenCode plugin under "Making the rule stick".
