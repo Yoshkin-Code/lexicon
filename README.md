@@ -60,7 +60,7 @@ The library gave me the book I hadn't known I wanted — a small serendipity
 between the stacks, waiting for the right reader. ...
 ```
 
-A word stays exactly as you saved it, and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Russian word and it appears in Russian texts. It is never translated or transliterated into a text in another language.
+A word stays exactly as you saved it, and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Chinese word and it appears in Chinese texts. It is never translated or transliterated into a text in another language.
 
 ## License
 
