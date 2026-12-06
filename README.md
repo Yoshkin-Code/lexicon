@@ -105,6 +105,10 @@ your vocabulary follows you everywhere. Each entry is:
 `used` counts how many times the agent has woven the word into a reply. The home-screen widget may keep
 short explanations beside the list in `notes.json`; that file is the widget's cache, not part of the list.
 
+A word is stored in one shape, whatever shape you typed: lower case, single spaces, no punctuation around
+it. `Serendipity.` is saved as `serendipity` and `Word!` next to a saved `word` is reported as already
+there. Punctuation that belongs inside a word, like a hyphen or an apostrophe, stays.
+
 The rate lives in `config.json` in the same folder:
 
 ```json
@@ -131,7 +135,7 @@ The library gave me the book I hadn't known I wanted — a small serendipity
 between the stacks, waiting for the right reader. ...
 ```
 
-A word stays exactly as you saved it, and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Chinese word and it appears in Chinese texts. It is never translated or transliterated into a text in another language.
+A word stays exactly as saved — lower case, no stray punctuation — and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Chinese word and it appears in Chinese texts. It is never translated or transliterated into a text in another language.
 
 ## License
 
