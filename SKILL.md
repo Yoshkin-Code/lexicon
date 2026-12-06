@@ -34,7 +34,7 @@ The file is the single source of truth for what the user is learning. Read it fr
 
 1. Read the current list.
 2. If it is empty, say there are no saved words and explain `/lexicon <word>`.
-3. Otherwise write a short text (a few sentences to a short paragraph) in the user's language, on a topic of your choosing, that uses two or three of the saved words that are in that same language. Use each word exactly as it was saved — never translate or transliterate it into the text. Skip words in other languages; they belong in texts written in those languages. The words should sit so naturally a reader barely notices them — roughly one or two percent of the words. Never list, bold, or explain the target words unless the user asks.
+3. Otherwise write a short text (a few sentences to a short paragraph) in the user's language, on a topic of your choosing, that uses two or three of the saved words that are in that same language and fit the topic naturally. Pick only words that genuinely belong there — never force one in. Use each word exactly as it was saved — never translate or transliterate it into the text. Skip words in other languages; they belong in texts written in those languages. The words should sit so naturally a reader barely notices them — roughly one or two percent of the words. Never list, bold, or explain the target words unless the user asks.
 
 ### `/lexicon list`
 
@@ -49,4 +49,5 @@ Remove the word and confirm. Accept several words at once, space-separated.
 - Only words the user adds go into the file. Never add words on your own.
 - The translation is shown once at add time; it is never written to the file or used in generated text.
 - A word is used only in a text written in the same language, exactly as saved — never translated or transliterated.
+- Use a word only when it fits the context; leave the rest out. Don't work the words into every answer — keep it occasional, and rotate among different words rather than repeating the same few.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.
