@@ -4,8 +4,9 @@ description: >
   Personal vocabulary coach. Add words with "/lexicon <word>" — it saves the word and, when the
   word is not in your usual language, shows its translation (shown once, never stored). Run
   "/lexicon" without arguments to write a short text that weaves your saved words in naturally.
-  Use "/lexicon list" to view, "/lexicon remove <word>" to drop words you have learned, and
-  "/lexicon prune" to offer to drop words older than a month.
+  Use "/lexicon list" to view, "/lexicon remove <word>" to drop words you have learned,
+  "/lexicon prune" to offer to drop words older than a month, and "/lexicon rate <percent>" to set
+  how often saved words show up in your replies.
 ---
 
 # Lexicon
@@ -44,6 +45,23 @@ The home-screen widget may keep short explanations beside the list in `notes.jso
 file is a cache for the widget, not part of the list: don't read it when writing with the words, and don't
 write to it.
 
+## Settings
+
+One small file beside the words, `config.json` in the same folder, holds the only setting:
+
+```json
+{ "rate": 2 }
+```
+
+`rate` is a percentage: the share of the texts you write on your own — in ordinary conversation, not from
+the `/lexicon` command — that should carry one saved word. At 2, roughly one reply in fifty uses a word
+and the rest use none. The default is 2; it can be anything from 1 to 100.
+
+The first time the skill is used and `config.json` is missing, ask the user once, in their language, how
+often saved words should appear, and that 2 percent is the default. If they don't name a number, use 2.
+Save the answer and don't ask again. Keep the setting out of `words.json`: the widget reads that file and
+expects words there, not settings.
+
 ## Commands
 
 ### `/lexicon <word>` — add a word
@@ -65,8 +83,7 @@ write to it.
    fit the topic naturally. Pick only words that genuinely belong there — never force one in. Use each
    word exactly as it was saved — never translate or transliterate it into the text. Skip words in other
    languages; they belong in texts written in those languages. The words should sit so naturally a reader
-   barely notices them — roughly one or two percent of the words. Never list, bold, or explain the target
-   words unless the user asks.
+   barely notices them. Never list, bold, or explain the target words unless the user asks.
 4. After writing, bump `used` by 1 for each word you actually used, and save.
 
 ### `/lexicon list`
@@ -85,6 +102,12 @@ Remove the word and confirm. Accept several words at once, space-separated.
 4. Otherwise list those words with their dates and ask which to remove, or offer to remove all of them.
    Remove only the words the user confirms, then save.
 
+### `/lexicon rate` — how often words appear
+
+1. With no number, report the current rate in one line.
+2. With a number, keep it between 1 and 100, write it to `config.json`, and confirm in one line.
+3. If `config.json` is missing, the rate is 2.
+
 ## Rules
 
 - Only words the user adds go into the file. Never add words on your own.
@@ -92,6 +115,8 @@ Remove the word and confirm. Accept several words at once, space-separated.
 - Never write tokens, personal notes or translations into the file; it holds words, dates and counts only.
 - The translation is shown once at add time; it is never written to the file or used in generated text.
 - A word is used only in a text written in the same language, exactly as saved — never translated or transliterated.
-- Use a word only when it fits the context; leave the rest out. Don't work the words into every answer — keep it occasional, and rotate among different words rather than repeating the same few.
+- Follow `rate` in ordinary replies: at 2, most replies carry no saved word at all. The `/lexicon` text is the exception — it always uses words.
+- The rate counts texts, not words: in a reply that earns one, use one word, not several.
+- Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.
