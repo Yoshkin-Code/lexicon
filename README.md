@@ -25,6 +25,15 @@ Claude Code:
 ~/.claude/skills/lexicon/SKILL.md
 ```
 
+Cursor:
+
+```
+~/.cursor/skills/lexicon/SKILL.md   # all your projects
+.cursor/skills/lexicon/SKILL.md     # one project
+```
+
+ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
+
 ## Storage
 
 Words are kept in one JSON file: `~/.config/opencode/lexicon/words.json`. It's created on first use and shared across all your sessions, so your vocabulary follows you everywhere.
@@ -32,13 +41,15 @@ Words are kept in one JSON file: `~/.config/opencode/lexicon/words.json`. It's c
 ## Example
 
 ```
-> /lexicon さびしい
-Added "さびしい". It means "lonely" (sabishii).
+> /lexicon serendipity
+Added "serendipity".
 
 > /lexicon
-The train pulled away and the platform emptied. It's a strange, sabishii feeling
-to watch the last light of a town you just left. ...
+The library gave me the book I hadn't known I wanted — a small serendipity
+between the stacks, waiting for the right reader. ...
 ```
+
+A word stays exactly as you saved it, and turns up only in a text written in the same language. Add an English word and it appears in English texts; add a Russian word and it appears in Russian texts. It is never translated or transliterated into a text in another language.
 
 ## License
 
