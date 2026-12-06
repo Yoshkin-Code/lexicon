@@ -79,6 +79,9 @@ Rate is now 5 percent — about one reply in twenty uses a saved word.
 The number is the share of texts, not of words: a reply that uses one uses a single word. The
 `/lexicon` command itself always writes with your words, whatever the rate.
 
+Even at 100 the rate stays a wish, not a quota: a word appears only where it fits the meaning of the reply,
+and a reply with no room for one is written without it.
+
 ## Apply to every answer
 
 By default the skill only acts when you type a `/lexicon` command. To weave your saved words into everything the agent writes, add a line like this to your global instructions:
