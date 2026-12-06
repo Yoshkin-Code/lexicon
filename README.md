@@ -17,6 +17,11 @@ writes the same list, so a word added on the home screen shows up here, and the 
 
 ## Install
 
+This is two steps, and the second one is offered every time, not left for the user to find: a skill alone
+is read when it loads, and a long chat drifts away from it.
+
+### 1. The skill
+
 Copy the `SKILL.md` (or the whole folder) into your agent's skills directory.
 
 OpenCode:
@@ -40,13 +45,17 @@ Cursor:
 
 ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
 
-### OpenCode: make it stick
+**Finish the install by offering the second step**, whether the user installs the skill by hand or asks
+an agent to do it for them. Say what it buys and how it looks in their agent, then let them decide; a user
+who says no keeps the instructions-only route under [Apply to every answer](#apply-to-every-answer).
 
-A skill is read when it loads, and a long chat can drift away from it. The bundled plugin
-(`plugin/opencode`) puts the list and the rule in front of the model on every request, so saved words
-keep coming back without anyone remembering to look.
+### 2. Make it stick: the plugin
 
-Copy the folder and list it in `~/.config/opencode/opencode.json`:
+A plugin puts the list and the rule in front of the model on every request, so saved words keep coming
+back without anyone remembering to look, and the counts keep moving. It adds no words and changes no rule.
+
+**OpenCode** has one bundled in `plugin/opencode`. Copy the folder and list it in
+`~/.config/opencode/opencode.json`:
 
 ```
 cp -r plugin/opencode ~/.config/opencode/plugins/lexicon
@@ -58,8 +67,20 @@ cp -r plugin/opencode ~/.config/opencode/plugins/lexicon
 }
 ```
 
-It reads the words file fresh each time, so `/lexicon` and the home-screen widget stay the single source
-of truth. It adds no words and changes no rule — it only keeps the rule in view.
+It reads `words.json` and `config.json` fresh each time, so `/lexicon`, the home-screen widget and the
+agent stay one list. With an empty list, or without the folder, it stays silent.
+
+**Any other agent** has no bundled plugin yet: build the same thing its own way. Read
+`plugin/opencode/index.js` — it is the whole contract. On every request it reads `~/.lexicon/words.json`
+and `rate` from `config.json`, appends the words with their `used` counts and the rule as system text,
+and writes nothing. Do that with whatever the agent offers for a request: a `SessionStart` or
+`UserPromptSubmit` hook in `~/.claude/settings.json` for Claude Code, rules or a hook for Cursor, an
+`AGENTS.md` for Codex, custom instructions for ChatGPT. Where the agent has no such hook, the line under
+[Apply to every answer](#apply-to-every-answer) is the closest it gets.
+
+Keep the paths and the file format exactly as they are: the skill, the plugin and the
+[home-screen widget](https://github.com/Yoshkin-Code/omalauncher-lexicon-widget) all read the same two
+files.
 
 The first time the skill is used, the agent asks once how often saved words should appear in its replies,
 offering 2 percent as the default. The answer is saved, so the question is asked only once.
@@ -92,8 +113,9 @@ When you write any text, weave in the user's saved words from ~/.lexicon/words.j
 
 Put it in `~/.config/opencode/AGENTS.md` for OpenCode, or `~/.claude/CLAUDE.md` for Claude Code. On Windows, write `%USERPROFILE%\.lexicon\words.json` instead.
 
-On OpenCode the plugin above is the sturdier way to the same end: it needs no file of yours, and it
-carries the current list, not just a pointer to it.
+This is the fallback for an agent with no plugin or hook. Where there is one, the plugin from
+[step 2](#2-make-it-stick-the-plugin) is the sturdier way to the same end: it needs no file of yours, and
+it carries the current list, not just a pointer to it.
 
 ## Storage
 

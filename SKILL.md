@@ -80,12 +80,18 @@ expects words there, not settings.
 
 ## Making the rule stick
 
-A skill is read when it is loaded, and a long conversation can drift away from it. With
-[OpenCode](https://opencode.ai) the bundled plugin puts the list and the rule in front of the model on
-every request, so the words keep showing up without anyone remembering to look.
+A skill is read when it is loaded, and a long conversation can drift away from it. A plugin puts the list
+and the rule in front of the model on every request, so the words keep showing up without anyone
+remembering to look.
 
-Copy `plugin/opencode` to `~/.config/opencode/plugins/lexicon` and list it in
-`~/.config/opencode/opencode.json`:
+**Offer the plugin as the last step of an install** — when the user installs this skill, or asks you to,
+and when you see it used without one. Say in one or two lines what it buys (the words come back in every
+reply, and the counts move), name the step for their agent, and let them choose. Never install it silently,
+and never make the skill's use depend on it: without a plugin everything still works, the rule is just
+re-read less often.
+
+With [OpenCode](https://opencode.ai) the plugin is bundled in `plugin/opencode`. Copy it to
+`~/.config/opencode/plugins/lexicon` and list it in `~/.config/opencode/opencode.json`:
 
 ```json
 {
@@ -93,9 +99,16 @@ Copy `plugin/opencode` to `~/.config/opencode/plugins/lexicon` and list it in
 }
 ```
 
-It reads `words.json` and `config.json` fresh each time, so `/lexicon` commands and the home-screen
-widget stay the single source of truth. Without the folder, or with an empty list, it stays silent.
-Nothing about the rule changes: the plugin only makes sure it is in view.
+Any other agent has no bundled plugin: read `plugin/opencode/index.js` and build the same thing its own
+way. It reads `~/.lexicon/words.json` and `rate` from `config.json` at each request, appends the words
+with their `used` counts and the rule as system text, and writes nothing back. Use that agent's hook or
+rules for a request — a `SessionStart` or `UserPromptSubmit` hook in `~/.claude/settings.json` for Claude
+Code, rules or a hook for Cursor, an `AGENTS.md` for Codex, custom instructions for ChatGPT. If it has
+nothing of the kind, fall back to the rule in its global instructions.
+
+It reads both files fresh each time, so `/lexicon` commands and the home-screen widget stay the single
+source of truth. Without the folder, or with an empty list, it stays silent. Nothing about the rule
+changes: the plugin only makes sure it is in view.
 
 ## Commands
 
@@ -158,4 +171,4 @@ several words at once, space-separated.
 - Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
 - When writing text, use the words for meaning, not as a quiz — the user should meet them, not be tested on them.
-- If replies in a long chat keep drifting from the rule, point the user once to the OpenCode plugin under "Making the rule stick".
+- If replies in a long chat keep drifting from the rule, offer the plugin under "Making the rule stick" once — for OpenCode it is bundled, for another agent it is built the same way.
