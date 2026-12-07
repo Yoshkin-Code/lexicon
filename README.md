@@ -44,7 +44,7 @@ Cursor:
 .cursor/skills/lexicon/SKILL.md     # one project
 ```
 
-ChatGPT has no skills folder. Paste the contents of `SKILL.md` into the instructions of a custom GPT, or into a ChatGPT project's instructions.
+**ChatGPT:** use the ready-to-copy [instructions adapter](plugin/chatgpt/README.md) for chat, voice, or both. It does not install an executable plugin or sync local files.
 
 **Finish the install by offering the second step**, whether the user installs the skill by hand or asks
 an agent to do it for them. Say what it buys and how it looks in their agent, then let them decide; a user
@@ -71,7 +71,7 @@ cp -r plugin/opencode ~/.config/opencode/plugins/lexicon
 It reads `words.json` and `config.json` fresh each time, so `/lexicon`, the home-screen widget and the
 agent stay one list. With an empty list, or without the folder, it stays silent.
 
-**Any other agent** has no bundled plugin yet: build the same thing its own way. Read
+**Other agents:** if no adapter is provided, build the same thing its own way. Read
 `plugin/opencode/index.js` — it is the whole contract. On every request it reads `~/.lexicon/words.json`
 and `rate` and `mode` from `config.json`, appends the words with their `used` counts and the rule as system
 text, and writes nothing. Do that with whatever the agent offers for a request: a `SessionStart` or
