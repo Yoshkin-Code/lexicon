@@ -21,13 +21,18 @@ function readJson(name, fallback) {
 function note() {
   const words = readJson("words.json", [])
   if (!Array.isArray(words) || words.length === 0) return undefined
-  const rate = readJson("config.json", {}).rate ?? 2
+  const config = readJson("config.json", {})
+  const rate = config.rate ?? 2
+  const mode = config.mode ?? "both"
+  const modeText =
+    mode === "chat" ? "written replies only" : mode === "voice" ? "spoken replies only" : "any reply"
   const list = words.map((word) => `${word.word} (used ${word.used ?? 0})`).join(", ")
   return [
     `Lexicon — the user is learning these words, saved in ${join(folder, "words.json")}:`,
     list,
     `Rate: ${rate}% of your own texts should carry one saved word, and only where it fits naturally —`,
     "once, not several, and only in a text of the word's own language, exactly as saved.",
+    `Mode: ${mode} — apply the words to ${modeText}. When you cannot tell whether a reply is chat or voice, treat it as chat.`,
     "Before you send, scan the text you are about to send for these words (used, quoted, named or inflected):",
     "for each one that appears, raise its used count by 1 in the words file and save it.",
   ].join(" ")

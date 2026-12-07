@@ -14,6 +14,7 @@ writes the same list, so a word added on the home screen shows up here, and the 
 - **`/lexicon remove <word>`** drops words you've learned.
 - **`/lexicon prune`** offers to drop words older than a month so the list stays short.
 - **`/lexicon rate <percent>`** sets how often saved words turn up in ordinary replies — 2 percent by default.
+- **`/lexicon mode <chat|voice|both>`** sets which replies carry a saved word — written, spoken, or both.
 
 ## Install
 
@@ -72,8 +73,8 @@ agent stay one list. With an empty list, or without the folder, it stays silent.
 
 **Any other agent** has no bundled plugin yet: build the same thing its own way. Read
 `plugin/opencode/index.js` — it is the whole contract. On every request it reads `~/.lexicon/words.json`
-and `rate` from `config.json`, appends the words with their `used` counts and the rule as system text,
-and writes nothing. Do that with whatever the agent offers for a request: a `SessionStart` or
+and `rate` and `mode` from `config.json`, appends the words with their `used` counts and the rule as system
+text, and writes nothing. Do that with whatever the agent offers for a request: a `SessionStart` or
 `UserPromptSubmit` hook in `~/.claude/settings.json` for Claude Code, rules or a hook for Cursor, an
 `AGENTS.md` for Codex, custom instructions for ChatGPT. Where the agent has no such hook, the line under
 [Apply to every answer](#apply-to-every-answer) is the closest it gets.
@@ -82,8 +83,9 @@ Keep the paths and the file format exactly as they are: the skill, the plugin an
 [home-screen widget](https://github.com/Yoshkin-Code/omalauncher-lexicon-widget) all read the same two
 files.
 
-The first time the skill is used, the agent asks once how often saved words should appear in its replies,
-offering 2 percent as the default. The answer is saved, so the question is asked only once.
+The first time the skill is used, the agent asks once how often saved words should appear in its replies
+(2 percent by default) and in which mode — chat, voice, or both (both by default). The answers are saved,
+so the question is asked only once.
 
 ## How often words appear
 
@@ -102,6 +104,20 @@ The number is the share of texts, not of words: a reply that uses one uses a sin
 
 Even at 100 the rate stays a wish, not a quota: a word appears only where it fits the meaning of the reply,
 and a reply with no room for one is written without it.
+
+## Where words appear
+
+By default a saved word can turn up in any reply — written or spoken. Narrow it with `/lexicon mode`:
+
+```
+> /lexicon mode chat
+Words now appear only in written replies.
+```
+
+`chat` keeps words to typed conversations, `voice` keeps them to spoken ones, and `both` (the default)
+lets them into either. In a written reply you see the spelling; in a spoken one you hear it. To tell which
+mode a reply is in, the agent uses whatever the host gives it — a "voice" tag in its instructions, the
+agent it runs as, or your own words — and treats a reply it can't place as chat.
 
 ## Apply to every answer
 
@@ -134,13 +150,13 @@ A word is stored in one shape, whatever shape you typed: lower case, single spac
 it. `Serendipity.` is saved as `serendipity` and `Word!` next to a saved `word` is reported as already
 there. Punctuation that belongs inside a word, like a hyphen or an apostrophe, stays.
 
-The rate lives in `config.json` in the same folder:
+The settings live in `config.json` in the same folder:
 
 ```json
-{ "rate": 2 }
+{ "rate": 2, "mode": "both" }
 ```
 
-It is kept apart from the words so the widget, which reads `words.json`, is unaffected.
+They are kept apart from the words so the widget, which reads `words.json`, is unaffected.
 
 ## The widget
 

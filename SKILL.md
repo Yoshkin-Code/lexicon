@@ -5,8 +5,9 @@ description: >
   word is not in your usual language, shows its translation (shown once, never stored). Run
   "/lexicon" without arguments to write a short text that weaves your saved words in naturally.
   Use "/lexicon list" to view, "/lexicon remove <word>" to drop words you have learned,
-  "/lexicon prune" to offer to drop words older than a month, and "/lexicon rate <percent>" to set
-  how often saved words show up in your replies.
+  "/lexicon prune" to offer to drop words older than a month, "/lexicon rate <percent>" to set
+  how often saved words show up in your replies, and "/lexicon mode" to choose whether they show
+  in chat, voice or both.
 ---
 
 # Lexicon
@@ -59,23 +60,34 @@ write to it.
 
 ## Settings
 
-One small file beside the words, `config.json` in the same folder, holds the only setting:
+One small file beside the words, `config.json` in the same folder, holds the settings:
 
 ```json
-{ "rate": 2 }
+{ "rate": 2, "mode": "both" }
 ```
 
 `rate` is a percentage: the share of the texts you write on your own — in ordinary conversation, not from
 the `/lexicon` command — that should carry one saved word. At 2, roughly one reply in fifty uses a word
 and the rest use none. The default is 2; it can be anything from 1 to 100.
 
+`mode` is which replies should carry a saved word: `"chat"` (written, typed conversations only), `"voice"`
+(spoken replies only), or `"both"` (every reply, the default). In a written reply the user sees the
+spelling; in a spoken reply they hear it. A word is still used only in a text written in its own language,
+exactly as saved, whichever mode applies.
+
 The rate is a wish, not a duty, and 100 does not change that: a word still goes only into a reply where it
 fits the meaning. A reply that has no room for one is written without it, and the word waits for the reply
 it belongs to — padding every answer to meet the number would teach nothing and read as a tic.
 
-The first time the skill is used and `config.json` is missing, ask the user once, in their language, how
-often saved words should appear, and that 2 percent is the default. If they don't name a number, use 2.
-Save the answer and don't ask again. Keep the setting out of `words.json`: the widget reads that file and
+To tell which mode a reply is in, use whatever the host gives you: a "voice" tag in your instructions or
+system prompt, the agent you are running as, or the user's own words. When you cannot tell, treat the
+reply as chat. If one agent handles chat and another handles voice for the same user and they should
+behave differently, put a one-line `mode:` note in each agent's own rule — that beats the shared file.
+
+The first time the skill is used and `config.json` is missing, ask the user once, in their language, two
+things: how often saved words should appear (2 percent is the default) and in which mode — chat, voice, or
+both (both is the default). If they don't name a number, use 2; if they don't name a mode, use both. Save
+the answers and don't ask again. Keep the settings out of `words.json`: the widget reads that file and
 expects words there, not settings.
 
 ## Making the rule stick
@@ -100,7 +112,7 @@ With [OpenCode](https://opencode.ai) the plugin is bundled in `plugin/opencode`.
 ```
 
 Any other agent has no bundled plugin: read `plugin/opencode/index.js` and build the same thing its own
-way. It reads `~/.lexicon/words.json` and `rate` from `config.json` at each request, appends the words
+way. It reads `~/.lexicon/words.json` and `rate` and `mode` from `config.json` at each request, appends the words
 with their `used` counts and the rule as system text, and writes nothing back. Use that agent's hook or
 rules for a request — a `SessionStart` or `UserPromptSubmit` hook in `~/.claude/settings.json` for Claude
 Code, rules or a hook for Cursor, an `AGENTS.md` for Codex, custom instructions for ChatGPT. If it has
@@ -159,6 +171,12 @@ several words at once, space-separated.
 2. With a number, keep it between 1 and 100, write it to `config.json`, and confirm in one line.
 3. If `config.json` is missing, the rate is 2.
 
+### `/lexicon mode` — where words appear
+
+1. With no argument, report the current mode in one line.
+2. With `chat`, `voice`, or `both`, write it to `config.json` and confirm in one line.
+3. If `config.json` is missing, the mode is `both`.
+
 ## Rules
 
 - Only words the user adds go into the file. Never add words on your own.
@@ -167,6 +185,7 @@ several words at once, space-separated.
 - The translation is shown once at add time; it is never written to the file or used in generated text.
 - A word is used only in a text written in the same language, exactly as saved — never translated or transliterated.
 - Follow `rate` in ordinary replies: at 2, most replies carry no saved word at all. The `/lexicon` text is the exception — it always uses words. Even at 100 the rate stays a wish: a reply with no fitting word goes out without one.
+- Follow `mode` as well as `rate`: in `chat` put a saved word only into written replies, in `voice` only into spoken replies, in `both` into either. When you cannot tell which mode a reply is in, treat it as chat.
 - The rate counts texts, not words: in a reply that earns one, use one word, not several.
 - Use a word only when it fits the context; leave the rest out. Rotate among words — prefer the one used least — rather than repeating the same few.
 - Keep the list bounded: once it grows long, offer `/lexicon prune` so words older than 30 days can be dropped. Never remove a word the user hasn't confirmed.
