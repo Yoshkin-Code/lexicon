@@ -15,6 +15,7 @@ writes the same list, so a word added on the home screen shows up here, and the 
 - **`/lexicon prune`** offers to drop words older than a month so the list stays short.
 - **`/lexicon rate <percent>`** sets how often saved words turn up in ordinary replies — 2 percent by default.
 - **`/lexicon mode <chat|voice|both>`** sets which replies carry a saved word — written, spoken, or both.
+- **`/lexicon storage [local|space]`** reports or selects an available storage backend.
 
 ## Install
 
@@ -44,7 +45,7 @@ Cursor:
 .cursor/skills/lexicon/SKILL.md     # one project
 ```
 
-**ChatGPT:** use the ready-to-copy [instructions adapter](plugin/chatgpt/README.md) for chat, voice, or both. It does not install an executable plugin or sync local files.
+**ChatGPT:** use the ready-to-copy [instructions adapter](plugin/chatgpt/README.md) for chat, voice, or both. It supports a shared ChatGPT Space Page using authorized Page tools; local files remain independent.
 
 **Finish the install by offering the second step**, whether the user installs the skill by hand or asks
 an agent to do it for them. Say what it buys and how it looks in their agent, then let them decide; a user
@@ -79,7 +80,7 @@ text, and writes nothing. Do that with whatever the agent offers for a request: 
 `AGENTS.md` for Codex, custom instructions for ChatGPT. Where the agent has no such hook, the line under
 [Apply to every answer](#apply-to-every-answer) is the closest it gets.
 
-Keep the paths and the file format exactly as they are: the skill, the plugin and the
+For local mode, keep the paths and the file format exactly as they are: the skill, the plugin and the
 [home-screen widget](https://github.com/Yoshkin-Code/omalauncher-lexicon-widget) all read the same two
 files.
 
@@ -135,9 +136,13 @@ it carries the current list, not just a pointer to it.
 
 ## Storage
 
+Use `/lexicon storage` to report the active backend. ChatGPT's adapter can use a shared editable JSON Page in a Space named Lexicon; see [ChatGPT setup](plugin/chatgpt/README.md). Claude Code and OpenCode use local storage by default. Switching storage does not migrate data automatically.
+
+### Local storage
+
 Words are kept in one JSON file in your home folder: `~/.lexicon/words.json` (on Windows,
 `%USERPROFILE%\.lexicon\words.json`). It's created on first use and shared across all your sessions, so
-your vocabulary follows you everywhere. Each entry is:
+your vocabulary follows you across sessions on that device. Each entry is:
 
 ```json
 { "word": "serendipity", "added": "2026-12-06", "used": 2 }
