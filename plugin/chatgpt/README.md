@@ -22,16 +22,15 @@ install them on all other chats and assistants.
 
 ## Storage and portability
 
-OpenCode injects its local vocabulary and configuration at request time.
-This adapter does not read or synchronize `~/.lexicon` or
-`%USERPROFILE%\.lexicon`, intercept requests, or provide a guaranteed durable
-counter. State stays in the current conversation unless a compatible,
-authorized store is actually available. Before moving to another chat or
-device, use `/lexicon export`, keep the two JSON values privately, and provide
-them in the destination with `/lexicon import`. Their shapes match OpenCode's
-`words.json` and `config.json`; no automatic import or sync runs in the
-background. Never put your personal vocabulary or unrelated instructions
-into a public repository.
+The ChatGPT adapter supports a shared Space Page named `lexicon.json` in a Space named `Lexicon`. Create it during explicit setup with one editable fenced JSON block:
+
+```json
+{"version":1,"words":[],"config":{"rate":2,"mode":"both"}}
+```
+
+The account's authorized Page tools read and update that same block, so compatible chats on different devices share words and settings. If migrating an existing local dictionary, copy only the words and rate/mode with the user's authorization. No automatic synchronization with OpenCode, Claude or widgets occurs. Use export/import to transfer snapshots explicitly. Tool access and instruction availability depend on the chat or voice surface. Do not publish private Page identifiers, vocabulary or account details.
+
+When setting up this adapter, enable its instructions in the configuration used on both devices. A missing Space tool means practice is skipped and explicit storage commands report the issue.
 
 ## Quick check
 
@@ -40,5 +39,4 @@ request an example in writing and in a call; only the written request should
 produce practice. With `mode voice`, repeat and expect the reverse.
 With `mode both`, expect both. Check that running `list` does not count
 as practice and that an eligible example adds one use per included word
-in the exported JSON for the current conversation. Cross-chat persistence
-is not required for this check.
+in the exported JSON for the current conversation. For Space mode, also check that the same Page and counts are visible from a second compatible chat.
